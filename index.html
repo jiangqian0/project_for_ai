@@ -1,0 +1,955 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>法律类案匹配系统</title>
+    <!-- Bootstrap CSS -->
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <!-- Font Awesome 图标 -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <!-- marked.js 用于渲染 Markdown -->
+    <script src="https://cdn.jsdelivr.net/npm/marked/marked.min.js"></script>
+
+    <style>
+        :root {
+            --primary-color: #2c3e50;
+            --secondary-color: #3498db;
+            --accent-color: #e74c3c;
+            --light-bg: #f8f9fa;
+            --dark-text: #2c3e50;
+            --light-text: #ecf0f1;
+        }
+
+        body {
+            background: linear-gradient(135deg, #f5f7fa 0%, #e4e7f4 100%);
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            color: var(--dark-text);
+            min-height: 100vh;
+            padding-bottom: 50px;
+        }
+
+        .header {
+            background: linear-gradient(120deg, var(--primary-color), var(--secondary-color));
+            color: white;
+            padding: 2rem 0;
+            margin-bottom: 2rem;
+            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+        }
+
+        .header h1 {
+            font-weight: 700;
+            text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.2);
+        }
+
+        .card {
+            border-radius: 12px;
+            box-shadow: 0 6px 15px rgba(0, 0, 0, 0.08);
+            border: none;
+            transition: all 0.3s ease;
+            margin-bottom: 1.5rem;
+        }
+
+        .card:hover {
+            box-shadow: 0 8px 25px rgba(0, 0, 0, 0.12);
+            transform: translateY(-5px);
+        }
+
+        .card-header {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            color: white;
+            border-radius: 12px 12px 0 0 !important;
+            font-weight: 600;
+            padding: 1rem 1.5rem;
+        }
+
+        .result-card {
+            transition: all 0.3s ease;
+            border-left: 4px solid var(--secondary-color);
+        }
+
+        .result-card:hover {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
+        }
+
+        .similarity-badge {
+            font-size: 0.85rem;
+            font-weight: 600;
+            padding: 0.5em 0.8em;
+            border-radius: 20px;
+        }
+
+        .loading {
+            display: none;
+        }
+
+        .btn-primary {
+            background: linear-gradient(to right, var(--primary-color), var(--secondary-color));
+            border: none;
+            padding: 10px 25px;
+            font-weight: 600;
+            transition: all 0.3s ease;
+        }
+
+        .btn-primary:hover {
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(52, 152, 219, 0.4);
+        }
+
+        .btn-primary:active {
+            transform: translateY(0);
+        }
+
+        .element-item {
+            border-left: 3px solid var(--secondary-color);
+            transition: all 0.2s;
+        }
+
+        .element-item:hover {
+            background-color: rgba(52, 152, 219, 0.05);
+            border-left-width: 5px;
+        }
+
+        .nav-tabs .nav-link {
+            font-weight: 600;
+            color: var(--dark-text);
+            border: none;
+        }
+
+        .nav-tabs .nav-link.active {
+            color: var(--secondary-color);
+            border-bottom: 3px solid var(--secondary-color);
+            border-left: none;
+            border-right: none;
+            border-top: none;
+        }
+
+        .tab-content {
+            padding: 1.5rem 0;
+        }
+
+        .highlight-text {
+            background-color: rgba(52, 152, 219, 0.1);
+            padding: 0.2rem 0.4rem;
+            border-radius: 4px;
+            font-weight: 500;
+        }
+
+        .prediction-box {
+            background: linear-gradient(120deg, #e3f2fd, #bbdefb);
+            border-radius: 10px;
+            padding: 1.5rem;
+            border-left: 5px solid var(--secondary-color);
+        }
+
+        .section-title {
+            position: relative;
+            padding-bottom: 10px;
+            margin-bottom: 20px;
+            font-weight: 600;
+        }
+
+        .section-title::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0;
+            width: 50px;
+            height: 3px;
+            background: linear-gradient(to right, var(--secondary-color), var(--accent-color));
+            border-radius: 3px;
+        }
+
+        .feature-icon {
+            font-size: 2rem;
+            color: var(--secondary-color);
+            margin-bottom: 1rem;
+        }
+
+        .feature-card {
+            text-align: center;
+            padding: 1.5rem;
+            height: 100%;
+        }
+
+        .back-to-top {
+            position: fixed;
+            bottom: 30px;
+            right: 30px;
+            z-index: 99;
+            width: 50px;
+            height: 50px;
+            border-radius: 50%;
+            background: var(--secondary-color);
+            color: white;
+            border: none;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            cursor: pointer;
+            box-shadow: 0 4px 10px rgba(0, 0, 0, 0.2);
+            opacity: 0;
+            transition: all 0.3s ease;
+        }
+
+        .back-to-top.show {
+            opacity: 1;
+        }
+
+        .back-to-top:hover {
+            background: var(--primary-color);
+            transform: translateY(-3px);
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 2rem;
+            color: #7f8c8d;
+        }
+
+        .empty-state i {
+            font-size: 3rem;
+            margin-bottom: 1rem;
+            color: #bdc3c7;
+        }
+
+        .footer {
+            text-align: center;
+            padding: 20px;
+            color: #7f8c8d;
+            font-size: 0.9rem;
+            margin-top: 2rem;
+        }
+
+        /* 新增样式 */
+        .risk-search-box {
+            display: flex;
+            gap: 10px;
+            align-items: stretch;
+        }
+        .risk-search-box input {
+            flex-grow: 1;
+            padding: 10px;
+            font-size: 16px;
+        }
+        .risk-search-box button {
+            white-space: nowrap;
+        }
+
+        /* ========== 案由分类统计 - 美化版 ========== */
+        .category-item {
+            margin-bottom: 16px;
+            padding: 14px;
+            border-radius: 10px;
+            background-color: #f8fafc;
+            border-left: 5px solid #1a5f7a;
+            box-shadow: 0 2px 6px rgba(26, 95, 122, 0.08);
+        }
+
+        .category-title {
+            font-weight: 600;
+            color: #1a5f7a;
+            margin-bottom: 8px;
+            font-size: 1.05em;
+        }
+
+        .category-desc {
+            font-size: 14px;
+            color: #4a5568;
+            margin-bottom: 10px;
+            line-height: 1.5;
+            padding-left: 8px;
+            border-left: 2px solid #a0aec0;
+        }
+
+        .example-item {
+            margin: 8px 0;
+            padding: 10px 12px;
+            background-color: #e3f2fd;
+            border-left: 3px solid #3498db;
+            border-radius: 6px;
+            font-size: 14px;
+            line-height: 1.5;
+            transition: all 0.2s ease;
+        }
+
+        .example-item:hover {
+            background-color: #bbdefb;
+            transform: translateX(2px);
+        }
+
+        .example-id {
+            font-weight: 600;
+            color: #2c3e50;
+            font-size: 13px;
+        }
+    </style>
+</head>
+<body>
+    <!-- 返回顶部按钮 -->
+    <button class="back-to-top" id="backToTop">
+        <i class="fas fa-arrow-up"></i>
+    </button>
+
+    <!-- 页头 -->
+    <div class="header text-center">
+        <div class="container">
+            <h1 class="display-4 fw-bold"><i class="fas fa-balance-scale me-3"></i>法律类案匹配系统</h1>
+            <p class="lead">基于AI技术的智能法律案例分析与匹配平台</p>
+        </div>
+    </div>
+
+    <div class="container">
+        <div class="row justify-content-center">
+            <div class="col-lg-10">
+
+                <!-- ============ 出海风险预警模块 ============ -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-exclamation-triangle me-2"></i>出海业务风险智能预警</h5>
+                    </div>
+                    <div class="card-body">
+                        <p class="text-muted mb-3">输入你的业务场景，系统将自动识别潜在法律风险并提供类案参考：</p>
+
+                        <div class="risk-search-box mb-3">
+                            <input type="text" id="riskQueryInput" class="form-control"
+                                   placeholder="例如：去美国卖杯子 / 跨境电商刷单 / 海关扣留货物" />
+                            <button id="searchRiskBtn" class="btn btn-primary">
+                                <i class="fas fa-search me-1"></i> 风险扫描
+                            </button>
+                        </div>
+
+                        <div class="loading" id="riskLoadingIndicator">
+                            <div class="d-flex align-items-center">
+                                <div class="spinner-border text-primary" role="status"></div>
+                                <div class="ms-3">正在分析全球合规风险...</div>
+                            </div>
+                        </div>
+
+                        <div id="riskResults" style="display:none;">
+                            <h6 class="text-success">
+                                🔍 匹配到 <span id="matchedCount">0</span> 个相关风险案例（仅展示前5个）
+                            </h6>
+
+                            <!-- 高风险案例推荐（只显示 top-5） -->
+                            <div class="mt-3">
+                                <h5><i class="fas fa-fire me-2"></i>高风险案例推荐（TOP 5）</h5>
+                                <div id="top5RiskCases"></div>
+                            </div>
+
+                            <!-- 案由分类统计（基于所有匹配案例） -->
+                            <div class="mt-4">
+                                <h5><i class="fas fa-tags me-2"></i>案由分类统计</h5>
+                                <div id="classificationResult"></div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- ========== 结束：出海风险预警模块 ========== -->
+
+                <!-- 系统功能介绍 -->
+                <div class="row mb-4">
+                    <div class="col-md-4 mb-3">
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-search"></i>
+                            </div>
+                            <h5>智能要素提取</h5>
+                            <p class="text-muted">自动提取案例中的关键法律要素</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-copy"></i>
+                            </div>
+                            <h5>相似案例匹配</h5>
+                            <p class="text-muted">基于语义分析匹配相似案例</p>
+                        </div>
+                    </div>
+                    <div class="col-md-4 mb-3">
+                        <div class="card feature-card">
+                            <div class="feature-icon">
+                                <i class="fas fa-gavel"></i>
+                            </div>
+                            <h5>判决结果预测</h5>
+                            <p class="text-muted">基于类案提供判决预测参考</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 案例输入区域 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-edit me-2"></i>输入法律案例</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="mb-3">
+                            <label for="caseText" class="form-label">请输入法律案例文本：</label>
+                            <textarea class="form-control" id="caseText" rows="8" placeholder="请输入法律案例文本，系统将自动提取要素并匹配相似案例..."></textarea>
+                        </div>
+                        <div class="d-flex justify-content-between align-items-center">
+                            <div class="form-text">支持粘贴长文本，系统会自动处理</div>
+                            <button id="analyzeBtn" class="btn btn-primary" type="button">
+                                <i class="fas fa-bolt me-2"></i>开始分析
+                            </button>
+                        </div>
+                        <div class="loading mt-3" id="loadingIndicator">
+                            <div class="d-flex align-items-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">加载中...</span>
+                                </div>
+                                <div class="ms-3">
+                                    <strong>正在分析案例，请稍候...</strong>
+                                    <div class="text-muted small">系统正在提取法律要素并匹配相似案例</div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 税务计算区域 -->
+                <div class="card">
+                    <div class="card-header">
+                        <h5 class="mb-0"><i class="fas fa-calculator me-2"></i>小微企业电商出海税务计算</h5>
+                    </div>
+                    <div class="card-body">
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">年度营收区间</label>
+                                    <select class="form-select" id="revenueChoice">
+                                        <option value="">请选择年度营收区间</option>
+                                        <option value="1">10万内</option>
+                                        <option value="2">10-30万</option>
+                                        <option value="3">30-50万</option>
+                                        <option value="4">50-100万</option>
+                                        <option value="5">100万以上</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">纳税人类型</label>
+                                    <select class="form-select" id="taxpayerType">
+                                        <option value="">请选择纳税人类型</option>
+                                        <option value="1">小规模纳税人</option>
+                                        <option value="2">一般纳税人</option>
+                                    </select>
+                                </div>
+                            </div>
+                            
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label class="form-label">境内营收区间</label>
+                                    <select class="form-select" id="domesticRevenueChoice">
+                                        <option value="">请选择境内营收区间</option>
+                                        <option value="1">10万内</option>
+                                        <option value="2">10-30万</option>
+                                        <option value="3">30-50万</option>
+                                        <option value="4">50-100万</option>
+                                        <option value="5">100万以上</option>
+                                    </select>
+                                </div>
+                                
+                                <div class="mb-3">
+                                    <label class="form-label">员工月薪区间</label>
+                                    <select class="form-select" id="salaryChoice">
+                                        <option value="">请选择员工月薪区间</option>
+                                        <option value="1">5000内</option>
+                                        <option value="2">5000-1万</option>
+                                        <option value="3">1-3万</option>
+                                        <option value="4">3万以上</option>
+                                    </select>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div class="d-grid">
+                            <button id="calculateTaxBtn" class="btn btn-primary" type="button">
+                                <i class="fas fa-calculator me-2"></i>计算税额
+                            </button>
+                        </div>
+
+                        <div class="loading mt-3" id="taxLoadingIndicator">
+                            <div class="d-flex align-items-center">
+                                <div class="spinner-border text-primary" role="status">
+                                    <span class="visually-hidden">计算中...</span>
+                                </div>
+                                <div class="ms-3">
+                                    <strong>正在计算税额，请稍候...</strong>
+                                </div>
+                            </div>
+                        </div>
+
+                        <div id="taxResults" class="mt-4" style="display: none;">
+                            <h5 class="mb-3">税务计算结果</h5>
+                            <div class="table-responsive">
+                                <table class="table table-bordered">
+                                    <thead class="table-light">
+                                        <tr>
+                                            <th>税种</th>
+                                            <th>金额（元）</th>
+                                            <th>计算说明</th>
+                                        </tr>
+                                    </thead>
+                                    <tbody>
+                                        <tr>
+                                            <td>企业所得税</td>
+                                            <td id="corporateTax">-</td>
+                                            <td>年度营收 × 70%成本率 × 20%税率</td>
+                                        </tr>
+                                        <tr>
+                                            <td>增值税</td>
+                                            <td id="vatAmount">-</td>
+                                            <td id="vatExplanation">-</td>
+                                        </tr>
+                                        <tr>
+                                            <td>代扣代缴个人所得税</td>
+                                            <td id="withholdingTax">-</td>
+                                            <td>月薪 - 8000元扣除额</td>
+                                        </tr>
+                                        <tr class="table-primary">
+                                            <td><strong>总税额</strong></td>
+                                            <td id="totalTax"><strong>-</strong></td>
+                                            <td></td>
+                                        </tr>
+                                    </tbody>
+                                </table>
+                            </div>
+                            <div class="alert alert-info">
+                                <h6><i class="fas fa-info-circle me-2"></i>注意事项</h6>
+                                <ul class="mb-0">
+                                    <li>程序采用快速算法，结果与实际税额误差≤50%</li>
+                                    <li>所有计算忽略小额调整项，确保税额与实际值在同一数量级</li>
+                                    <li>消费税需要根据具体出口品类计算，程序未包含</li>
+                                    <li>此结果仅供参考，实际缴税请以税务部门核定为准</li>
+                                </ul>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- 结果展示区域 -->
+                <div id="resultsSection" style="display: none;">
+                    <!-- 法律要素提取结果 -->
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-list-check me-2"></i>提取的法律要素</span>
+                            <span class="badge bg-light text-dark">双击展开/收起</span>
+                        </div>
+                        <div class="card-body">
+                            <ul class="nav nav-tabs" id="elementsTab" role="tablist">
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link active" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic" type="button" role="tab">
+                                        <i class="fas fa-layer-group me-1"></i>基础要素
+                                    </button>
+                                </li>
+                                <li class="nav-item" role="presentation">
+                                    <button class="nav-link" id="core-tab" data-bs-toggle="tab" data-bs-target="#core" type="button" role="tab">
+                                        <i class="fas fa-star me-1"></i>核心要素
+                                    </button>
+                                </li>
+                            </ul>
+                            <div class="tab-content" id="elementsTabContent">
+                                <div class="tab-pane fade show active" id="basic" role="tabpanel">
+                                    <div id="elementsResult" class="mt-3"></div>
+                                </div>
+                                <div class="tab-pane fade" id="core" role="tabpanel">
+                                    <div id="coreElementsResult" class="mt-3"></div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+
+                    <!-- 相似案例匹配结果 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-clone me-2"></i>匹配的相似案例</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="similarCasesResults"></div>
+                        </div>
+                    </div>
+
+                    <!-- 判决预测结果 -->
+                    <div class="card">
+                        <div class="card-header">
+                            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>判决预测结果</h5>
+                        </div>
+                        <div class="card-body">
+                            <div id="judgmentPrediction"></div>
+                        </div>
+                    </div>
+
+                    <!-- 案例分类趋势 -->
+                    <div class="card">
+                        <div class="card-header d-flex justify-content-between align-items-center">
+                            <span><i class="fas fa-chart-pie me-2"></i>案例分类趋势分析</span>
+                            <span id="classificationLoading" class="spinner-border spinner-border-sm text-primary" role="status"></span>
+                        </div>
+                        <div class="card-body">
+                            <div id="classificationContent" class="text-muted">正在加载分类报告...</div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 页脚 -->
+    <div class="footer">
+        <div class="container">
+            <p>法律类案匹配系统 &copy; 2024 | 基于AI技术的智能法律分析平台</p>
+        </div>
+    </div>
+
+    <!-- Bootstrap JS -->
+    <script src="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/js/bootstrap.bundle.min.js"></script>
+    <script>
+        // 返回顶部按钮
+        const backToTopButton = document.getElementById('backToTop');
+        window.addEventListener('scroll', () => {
+            if (window.pageYOffset > 300) {
+                backToTopButton.classList.add('show');
+            } else {
+                backToTopButton.classList.remove('show');
+            }
+        });
+        backToTopButton.addEventListener('click', () => {
+            window.scrollTo({ top: 0, behavior: 'smooth' });
+        });
+
+        // ========== 风险查询功能（已修正）==========
+        document.getElementById('searchRiskBtn').addEventListener('click', async function() {
+            const query = document.getElementById('riskQueryInput').value.trim();
+            if (!query) {
+                alert('请输入业务场景，例如：去美国卖杯子');
+                return;
+            }
+
+            document.getElementById('riskLoadingIndicator').style.display = 'block';
+            document.getElementById('riskResults').style.display = 'none';
+
+            try {
+                const response = await fetch('/api/similarity_search', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ query })
+                });
+
+                const data = await response.json();
+                if (data.error) throw new Error(data.error);
+
+                // 显示总数
+                document.getElementById('matchedCount').textContent = data.matched_count || 0;
+                document.getElementById('riskResults').style.display = 'block';
+
+                // ✅ 渲染【高风险案例推荐】→ 只显示 top_5_cases
+                const top5Container = document.getElementById('top5RiskCases');
+                top5Container.innerHTML = '';
+
+                if (Array.isArray(data.top_5_cases) && data.top_5_cases.length > 0) {
+                    data.top_5_cases.forEach(item => {
+                        const div = document.createElement('div');
+                        div.className = 'card result-card mb-2';
+                        div.innerHTML = `
+                            <div class="card-body p-3">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <strong>ID: ${item.id}</strong>
+                                    <span class="badge bg-info similarity-badge">${item.similarity}%</span>
+                                </div>
+                                <div class="text-muted small mb-1">原告: ${item.plaintiff} | 被告: ${item.defendant}</div>
+                                <div><strong>风险详情:</strong></div>
+                                <div style="font-size:14px;line-height:1.5;color:#2c3e50;">${item.description}</div>
+                                <div><strong>涉案产品:</strong> ${item.product_involved || '未知'}</div>
+                            </div>`;
+                        top5Container.appendChild(div);
+                    });
+                } else {
+                    top5Container.innerHTML = '<p class="text-muted">未匹配到高风险案例</p>';
+                }
+
+                // ✅ 渲染【案由分类统计】→ 使用全部案例
+                const classificationDiv = document.getElementById('classificationResult');
+                classificationDiv.innerHTML = '';
+
+                const categories = data.classification?.categories;
+                if (Array.isArray(categories) && categories.length > 0) {
+                    categories.forEach(cat => {
+                        const catDiv = document.createElement('div');
+                        catDiv.className = 'category-item';
+
+                        let examplesHtml = '';
+                        cat.examples.forEach(ex => {
+                            examplesHtml += `
+                                <div class="example-item">
+                                    <div class="example-id">ID #${ex.id}</div>
+                                    <div>${ex.description}</div>
+                                </div>`;
+                        });
+
+                        catDiv.innerHTML = `
+                            <div class="category-title">${cat.name}（${cat.examples.length}项）</div>
+                            <div class="category-desc">${cat.description}</div>
+                            ${examplesHtml}
+                        `;
+                        classificationDiv.appendChild(catDiv);
+                    });
+                } else {
+                    classificationDiv.innerHTML = `
+                        <div class="empty-state">
+                            <i class="fas fa-tags"></i>
+                            <h5>未识别出明确风险类别</h5>
+                            <p class="mb-0">系统未能对风险进行有效归类</p>
+                        </div>
+                    `;
+                }
+
+                // 处理 other_reasons
+                const otherList = data.classification?.other_reasons;
+                if (Array.isArray(otherList) && otherList.length > 0) {
+                    const otherDiv = document.createElement('div');
+                    otherDiv.className = 'category-item';
+
+                    let otherHtml = '';
+                    otherList.forEach(item => {
+                        otherHtml += `
+                            <div class="example-item">
+                                <div class="example-id">ID #${item.id}</div>
+                                <div>${item.description}</div>
+                            </div>`;
+                    });
+
+                    otherDiv.innerHTML = `<div class="category-title">其他原因</div>${otherHtml}`;
+                    classificationDiv.appendChild(otherDiv);
+                }
+
+            } catch (err) {
+                console.error("风险查询失败:", err);
+                alert("风险扫描失败：" + (err.message || "网络错误"));
+            } finally {
+                document.getElementById('riskLoadingIndicator').style.display = 'none';
+            }
+        });
+
+        // 分析按钮点击事件（保持不变）
+        document.getElementById('analyzeBtn').addEventListener('click', async function() {
+            const caseText = document.getElementById('caseText').value.trim();
+            if (!caseText) {
+                alert('请输入法律案例文本');
+                return;
+            }
+
+            document.getElementById('loadingIndicator').style.display = 'block';
+            document.getElementById('analyzeBtn').disabled = true;
+
+            try {
+                const response = await fetch('/api/analyze', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ case_text: caseText })
+                });
+                const data = await response.json();
+                if (!response.ok) throw new Error(data.error || '分析失败');
+                displayResults(data);
+            } catch (error) {
+                console.error('Error:', error);
+                alert('分析过程中发生错误: ' + error.message);
+            } finally {
+                document.getElementById('loadingIndicator').style.display = 'none';
+                document.getElementById('analyzeBtn').disabled = false;
+            }
+        });
+
+        // 显示结果函数（保持不变）
+        function displayResults(data) {
+            const elementsResult = document.getElementById('elementsResult');
+            if (data.elements && Object.keys(data.elements).length > 0) {
+                let elementsHtml = '<div class="row">';
+                for (const [key, value] of Object.entries(data.elements)) {
+                    if (key !== 'error' && value) {
+                        elementsHtml += `
+                            <div class="col-md-6 mb-3">
+                                <div class="card element-item h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary">${key}</h6>
+                                        <p class="card-text">${value}</p>
+                                    </div>
+                                </div>
+                            </div>`;
+                    }
+                }
+                elementsHtml += '</div>';
+                elementsResult.innerHTML = elementsHtml;
+            } else {
+                elementsResult.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-file-alt"></i>
+                        <h5>未提取到法律要素</h5>
+                        <p class="mb-0">系统未能从输入案例中提取到基础法律要素</p>
+                    </div>`;
+            }
+
+            const coreElementsResult = document.getElementById('coreElementsResult');
+            if (data.core_elements && Object.keys(data.core_elements).length > 0) {
+                let coreHtml = '<div class="row">';
+                for (const [key, value] of Object.entries(data.core_elements)) {
+                    if (key !== 'error' && value) {
+                        coreHtml += `
+                            <div class="col-md-6 mb-3">
+                                <div class="card element-item h-100">
+                                    <div class="card-body">
+                                        <h6 class="card-title text-primary">${key}</h6>
+                                        <p class="card-text">${value}</p>
+                                    </div>
+                                </div>
+                            </div>`;
+                    }
+                }
+                coreHtml += '</div>';
+                coreElementsResult.innerHTML = coreHtml;
+            } else {
+                coreElementsResult.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-star"></i>
+                        <h5>未提取到核心法律要素</h5>
+                        <p class="mb-0">系统未能从输入案例中提取到核心法律要素</p>
+                    </div>`;
+            }
+
+            const similarCasesResults = document.getElementById('similarCasesResults');
+            if (data.similar_cases && data.similar_cases.length > 0) {
+                let casesHtml = '';
+                data.similar_cases.forEach((result, index) => {
+                    const badgeClass = result.similarity > 80 ? 'bg-success' :
+                                     result.similarity > 60 ? 'bg-info' :
+                                     result.similarity > 40 ? 'bg-warning' : 'bg-primary';
+                    casesHtml += `
+                        <div class="card result-card mb-3">
+                            <div class="card-body">
+                                <div class="d-flex justify-content-between mb-2">
+                                    <h6 class="mb-0"><span class="badge bg-secondary">案例 ${index+1}</span></h6>
+                                    <span class="badge ${badgeClass}">${result.similarity}%</span>
+                                </div>
+                                <div><strong>指令:</strong> ${result.instruction}</div>
+                                <div class="mt-2"><strong>关键信息:</strong></div>
+                                <div class="row">
+                                    ${Object.entries(result.input || {}).map(([k, v]) => `
+                                        <div class="col-md-6 mb-2">
+                                            <div class="p-2 bg-light rounded">
+                                                <strong>${k}:</strong> ${v}
+                                            </div>
+                                        </div>
+                                    `).join('')}
+                                </div>
+                            </div>
+                        </div>`;
+                });
+                similarCasesResults.innerHTML = casesHtml;
+            } else {
+                similarCasesResults.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-search"></i>
+                        <h5>未找到相似案例</h5>
+                        <p class="mb-0">系统未能匹配到与输入案例相似的案例</p>
+                    </div>`;
+            }
+
+            const judgmentPrediction = document.getElementById('judgmentPrediction');
+            if (data.judgment_prediction) {
+                judgmentPrediction.innerHTML = `
+                    <div class="prediction-box">
+                        <h5 class="text-primary mb-3"><i class="fas fa-lightbulb me-2"></i>判决预测分析</h5>
+                        <p class="mb-0">${data.judgment_prediction}</p>
+                    </div>`;
+            } else {
+                judgmentPrediction.innerHTML = `
+                    <div class="empty-state">
+                        <i class="fas fa-gavel"></i>
+                        <h5>无法生成判决预测</h5>
+                        <p class="mb-0">系统未能基于输入案例生成判决预测结果</p>
+                    </div>`;
+            }
+
+            document.getElementById('resultsSection').style.display = 'block';
+            setTimeout(() => {
+                document.getElementById('resultsSection').scrollIntoView({ behavior: 'smooth', block: 'start' });
+            }, 100);
+        }
+
+        // 卡片展开/收起
+        document.querySelectorAll('.card-header').forEach(header => {
+            header.addEventListener('dblclick', function() {
+                const card = this.closest('.card');
+                const body = card.querySelector('.card-body');
+                if (body.style.display === 'none') {
+                    body.style.display = '';
+                } else {
+                    body.style.display = 'none';
+                }
+            });
+        });
+
+        // 税务计算
+        document.getElementById('calculateTaxBtn').addEventListener('click', async function() {
+            const revenueRange = document.getElementById('revenueChoice').value;
+            const taxpayerType = document.getElementById('taxpayerType').value;
+            const domesticRevenue = document.getElementById('domesticRevenueChoice').value;
+            const salaryRange = document.getElementById('salaryChoice').value;
+
+            document.getElementById('taxLoadingIndicator').style.display = 'block';
+            document.getElementById('calculateTaxBtn').disabled = true;
+            document.getElementById('taxResults').style.display = 'none';
+
+            try {
+                const res = await fetch('/api/calculate_tax', {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({
+                        revenue_range: revenueRange,
+                        taxpayer_type: taxpayerType,
+                        domestic_revenue: domesticRevenue,
+                        salary_range: salaryRange
+                    })
+                });
+
+                const data = await res.json();
+                if (!res.ok) throw new Error(data.error || '计算失败');
+
+                document.getElementById('corporateTax').textContent = data.corporate_tax.toFixed(2);
+                document.getElementById('vatAmount').textContent = data.vat_amount.toFixed(2);
+                document.getElementById('withholdingTax').textContent = data.withholding_tax.toFixed(2);
+                document.getElementById('totalTax').textContent = data.total_tax.toFixed(2);
+                document.getElementById('vatExplanation').textContent =
+                    data.taxpayer_type == 1
+                        ? `境内营收${data.domestic_revenue.toLocaleString()}元 × 3%税率`
+                        : `境内营收${data.domestic_revenue.toLocaleString()}元 × 13% × 40%简化计算`;
+
+                document.getElementById('taxResults').style.display = 'block';
+                document.getElementById('taxResults').scrollIntoView({ behavior: 'smooth' });
+            } catch (err) {
+                alert('税务计算失败: ' + err.message);
+            } finally {
+                document.getElementById('taxLoadingIndicator').style.display = 'none';
+                document.getElementById('calculateTaxBtn').disabled = false;
+            }
+        });
+
+        // 加载分类趋势
+        document.addEventListener('DOMContentLoaded', function() {
+            const el = document.getElementById('classificationContent');
+            el.innerHTML = '加载中...';
+            fetch('/api/classification')
+                .then(r => r.json())
+                .then(data => {
+                    const md = data.classification || "暂无数据";
+                    el.innerHTML = md === "暂无数据"
+                        ? "<p>暂无分类报告</p>"
+                        : marked.parse(md);
+                })
+                .catch(() => el.innerHTML = "<p class='text-danger'>加载失败</p>");
+        });
+    </script>
+</body>
+</html>

@@ -1,0 +1,1816 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>明法通途AI法律服务平台 - 创新升级版</title>
+    <!-- Google Fonts & Icons -->
+    <link href="https://fonts.googleapis.com/css?family=Playfair+Display:400,700|Inter:400,500,600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        :root {
+            --primary-color: #0A4A70; /* 深海蓝 - 权威、信赖 */
+            --secondary-color: #1A6FA5; /* 科技蓝 - 专业、科技 */
+            --accent-color: #D4AF37; /* 金色 - 专业、高端 */
+            --text-dark: #333; /* 深灰文字 - 标题 */
+            --text-medium: #666; /* 中灰文字 - 正文 */
+            --contract-bg-start: #E6EEF5; /* 合同区渐变开始色 */
+            --contract-bg-end: #F5F7FA; /* 合同区渐变结束色 */
+            --lawyer-bg-start: #0A4A70; /* 问律师区渐变开始色 */
+            --lawyer-bg-end: #1A6FA5; /* 问律师区渐变结束色 */
+            --tool-bg: #F5F7FA; /* 工具区底色 */
+            --bg-light: #ECEEF2; /* 浅灰背景 - 带纹理 */
+            --bg-card: #fff;
+            --font-title: 'Playfair Display', 'Times New Roman', serif; /* 标题字体 - 权威感 */
+            --font-main: 'Inter', 'PingFang SC', 'Microsoft YaHei', sans-serif; /* 正文字体 - 现代易读 */
+            --radius-lg: 20px; /* 增大圆角 - 更精致 */
+            --radius-md: 12px;
+            --radius-sm: 8px;
+            --shadow-strong: 0 8px 24px rgba(10,74,112,0.15);
+            --shadow-normal: 0 4px 18px rgba(10,74,112,0.10);
+            --shadow-weak: 0 2px 8px rgba(10,74,112,0.05);
+            --transition: all 0.3s cubic-bezier(.23,1.01,.32,1);
+        }
+        * {
+            box-sizing: border-box;
+        }
+        body {
+            background: linear-gradient(120deg, var(--bg-light) 60%, #eaf1fb 100%);
+            background-image: linear-gradient(0deg, transparent 24%, rgba(10,74,112,0.03) 25%, rgba(10,74,112,0.03) 26%, transparent 27%, transparent 74%, rgba(10,74,112,0.03) 75%, rgba(10,74,112,0.03) 76%, transparent 77%, transparent), linear-gradient(90deg, transparent 24%, rgba(10,74,112,0.03) 25%, rgba(10,74,112,0.03) 26%, transparent 27%, transparent 74%, rgba(10,74,112,0.03) 75%, rgba(10,74,112,0.03) 76%, transparent 77%, transparent);
+            background-size: 50px 50px;
+            font-family: var(--font-main);
+            color: var(--text-medium);
+            font-size: 14px;
+            margin: 0;
+            padding: 0;
+            line-height: 1.6;
+        }
+        a { color: var(--secondary-color); text-decoration: none; transition: color var(--transition); }
+        a:hover { color: var(--primary-color); }
+        
+        /* 导航栏分区布局 */
+        .navbar {
+            background: linear-gradient(180deg, #0A497B 0%, #1A6FA5 100%);
+            box-shadow: 0 4px 16px rgba(0,0,0,0.1);
+            padding: 0.7rem 0;
+            position: sticky;
+            top: 0;
+            z-index: 100;
+        }
+        .navbar-flex {
+            max-width: 1280px;
+            margin: 0 auto;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 1rem;
+        }
+        .navbar-left {
+            display: flex;
+            align-items: center;
+        }
+        .navbar-logo {
+            width: 80px;
+            height: 38px;
+            margin-right: 20px;
+        }
+        .navbar-brand {
+            font-size: 28px;
+            font-weight: 800;
+            color: #fff;
+            letter-spacing: 1px;
+            font-family: var(--font-title);
+            text-shadow: 0 1px 2px rgba(0,0,0,0.1);
+        }
+        .navbar-center {
+            display: flex;
+            gap: 1.5rem;
+        }
+        .navbar-center a {
+            color: #fff;
+            font-size: 14px;
+            font-weight: 500;
+            text-decoration: none;
+            padding: 0.2rem 0.7rem;
+            transition: var(--transition);
+            position: relative;
+        }
+        .navbar-center a:hover::after {
+            content: '';
+            position: absolute;
+            bottom: 0;
+            left: 0.7rem;
+            right: 0.7rem;
+            height: 1px;
+            background: var(--accent-color);
+        }
+        .navbar-center a:hover {
+            color: var(--accent-color);
+            transform: translateY(-2px);
+        }
+        .navbar-right {
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            padding: 0 0.5rem;
+        }
+        .navbar-btn {
+            border: 1px solid rgba(255,255,255,0.3);
+            background: linear-gradient(135deg, rgba(255,255,255,0.1) 0%, rgba(255,255,255,0.2) 100%);
+            color: #fff;
+            border-radius: var(--radius-md);
+            padding: 0.3rem 1.1rem;
+            font-weight: 600;
+            font-size: 15px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .navbar-btn:hover {
+            background: rgba(255,255,255,0.2);
+            transform: translateY(-2px);
+            box-shadow: 0 4px 12px rgba(0,0,0,0.1);
+        }
+        .navbar-btn.primary {
+            background: var(--primary-color);
+            color: #fff;
+            border: none;
+        }
+        .navbar-search {
+            background: #f0f5ff;
+            border: none;
+            color: var(--primary-color);
+            border-radius: 50px;
+            padding: 0.5rem 1.2rem;
+            font-size: 16px;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            margin-left: 0.7rem;
+            transition: var(--transition);
+            cursor: pointer;
+        }
+        .navbar-search:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        .navbar-dropdown {
+            position: relative;
+            display: inline-block;
+        }
+        .navbar-dropdown-content {
+            display: none;
+            position: absolute;
+            background-color: #fff;
+            min-width: 160px;
+            box-shadow: 0 8px 16px rgba(0,0,0,0.1);
+            z-index: 1;
+            border-radius: var(--radius-sm);
+            overflow: hidden;
+        }
+        .navbar-dropdown-content a {
+            color: var(--primary-color);
+            padding: 12px 16px;
+            text-decoration: none;
+            display: block;
+            transition: background-color 0.3s;
+        }
+        .navbar-dropdown-content a:hover {
+            background-color: #f0f5ff;
+        }
+        .navbar-dropdown:hover .navbar-dropdown-content {
+            display: block;
+        }
+        .navbar-search精简 {
+            background: var(--tool-bg);
+            border-radius: 50px;
+            padding: 0.5rem 1rem;
+            display: flex;
+            align-items: center;
+            gap: 0.5rem;
+            transition: var(--transition);
+        }
+        .navbar-search精简:hover {
+            background: var(--primary-color);
+            color: #fff;
+        }
+        
+        /* 主交互区 */
+        .main-interact {
+            max-width: 1280px;
+            margin: 0 auto;
+            padding: 5.5rem 2rem 0;
+        }
+        .ai-card {
+            background: rgba(255,255,255,0.8);
+            backdrop-filter: blur(12px);
+            border: 1px solid rgba(255,255,255,0.5);
+            border-radius: 8px;
+            padding: 3.5rem 2.5rem;
+            box-shadow: 0 8px 24px rgba(10,74,112,0.1);
+            margin: 0 auto 3rem;
+            display: flex;
+            align-items: center;
+            gap: 3rem;
+            width: 100%;
+            max-width: 1200px;
+        }
+        .ai-card-title {
+            font-size: 24px;
+            font-weight: 700;
+            color: var(--primary-color);
+            margin-bottom: 0.5rem;
+            letter-spacing: 1px;
+            font-family: var(--font-title);
+        }
+        .ai-card-desc {
+            color: #4b5a7a;
+            font-size: 15px;
+            margin-bottom: 1.2rem;
+            opacity: 0.6;
+            line-height: 1.6;
+        }
+        .ai-input-row {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+        }
+        .ai-input-row input[type="text"] {
+            flex: 1;
+            padding: 0.9rem 1.2rem;
+            border-radius: var(--radius-md);
+            border: 1.5px solid #dbeafe;
+            font-size: 15px;
+            background: #fff;
+            box-shadow: var(--shadow-weak);
+            outline: none;
+        }
+        .ai-input-row label {
+            display: flex;
+            align-items: center;
+            gap: 0.4rem;
+            font-size: 14px;
+            color: var(--primary-color);
+            cursor: pointer;
+        }
+        .ai-input-row button {
+            background: linear-gradient(135deg, #1A6FA5 0%, #4BA3D9 100%);
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            padding: 1.1rem 2.5rem;
+            font-weight: 600;
+            font-size: 16px;
+            box-shadow: inset 0 2px 3px rgba(255,255,255,0.8), inset 0 -2px 3px rgba(0,0,0,0.1);
+            cursor: pointer;
+            transition: all 0.3s cubic-bezier(.23,1.01,.32,1);
+            position: relative;
+            overflow: hidden;
+            border: 1px solid #FFF;
+        }
+        .ai-input-row button:hover {
+            background: linear-gradient(135deg, #186799 0%, #479ACD 100%);
+            transform: translateY(-1px);
+        }
+        .ai-input-row button::after {
+            content: '';
+            position: absolute;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: linear-gradient(to bottom right, rgba(255,255,255,0.2) 0%, rgba(255,255,255,0) 70%);
+            transform: rotate(30deg);
+            animation: shine 3s infinite;
+        }
+        @keyframes shine {
+            0% { transform: translateX(-100%) rotate(30deg); }
+            100% { transform: translateX(100%) rotate(30deg); }
+        }
+        
+        /* 功能卡片区 */
+        .card-grid {
+            display: grid;
+            grid-template-columns: 1.1fr 1.2fr 1.1fr;
+            gap: 32px;
+            align-items: stretch;
+            margin-top: 32px;
+        }
+        .feature-card {
+            border-radius: var(--radius-lg);
+            padding: 24px 20px;
+            margin-bottom: 0;
+            box-shadow: var(--shadow-normal);
+            background: #fff;
+            display: flex;
+            align-items: center;
+            gap: 1.1rem;
+            position: relative;
+            transition: var(--transition);
+            cursor: pointer;
+            border-top: 6px solid var(--primary-color);
+        }
+        .feature-card:hover {
+            transform: translateY(-3px);
+        }
+        /* 合同相关卡片（左）- 统一为法律蓝系 */
+        .feature-card.contract {
+            background: linear-gradient(180deg,var(--contract-bg-start) 0%,var(--contract-bg-end) 100%);
+            color: var(--primary-color);
+            box-shadow: 0 8px 24px rgba(179,229,252,0.13);
+            border: 1px solid #D4AF37;
+            border-radius: var(--radius-lg);
+        }
+        .feature-card.contract .feature-icon {
+            background: #fff;
+            color: var(--primary-color);
+            border-radius: 12px 0 12px 12px;
+            padding: 10px 12px 8px 10px;
+            font-size: 24px;
+            box-shadow: 0 2px 8px rgba(10,61,98,0.10);
+            margin-right: 12px;
+        }
+        /* 问律师卡片（中） */
+        .feature-card.lawyer {
+            background: linear-gradient(90deg,var(--lawyer-bg-start) 0%,var(--lawyer-bg-end) 100%);
+            color: #fff;
+            box-shadow: 0 8px 24px rgba(10,61,98,0.20);
+            flex-direction: column;
+            align-items: flex-start;
+            min-height: 220px;
+            position: relative;
+            border-radius: var(--radius-lg);
+        }
+        .feature-card.lawyer .feature-icon {
+            background: #fff;
+            color: #4285F4;
+            border-radius: 50%;
+            padding: 10px;
+            font-size: 2.1rem;
+            box-shadow: 0 2px 8px rgba(66,133,244,0.10);
+            position: absolute;
+            right: 24px;
+            top: 24px;
+        }
+        .lawyer-list {
+            width: 100%;
+            display: flex;
+            gap: 1.2rem;
+            align-items: center;
+            margin-top: 0.7rem;
+        }
+        .lawyer-item {
+            display: flex;
+            align-items: center;
+            gap: 0.7rem;
+            background: rgba(255,255,255,0.13);
+            border-radius: 12px;
+            padding: 8px 14px 8px 8px;
+        }
+        .lawyer-avatar {
+            width: 48px;
+            height: 48px;
+            border-radius: 50%;
+            border: 2px solid #fff;
+            box-shadow: 0 2px 8px rgba(66,133,244,0.10);
+        }
+        .lawyer-info {
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        .lawyer-name {
+            font-weight: 600;
+            font-size: 15px;
+            color: #f0f7ff;
+        }
+        .lawyer-org {
+            font-size: 12px;
+            color: #e6f7ff;
+        }
+        .lawyer-spec {
+            font-size: 12px;
+            color: #d1e7ff;
+        }
+        .lawyer-switch {
+            margin-left: auto;
+            background: #fff;
+            color: #4285F4;
+            border: none;
+            border-radius: 14px;
+            padding: 0.5rem 1.2rem;
+            font-weight: 600;
+            box-shadow: var(--shadow-weak);
+            cursor: pointer;
+            font-size: 14px;
+            transition: var(--transition);
+        }
+        .lawyer-switch:hover {
+            background: #4285F4;
+            color: #fff;
+        }
+        /* 文书与分析卡片（右） */
+        .feature-card.doc {
+            background: var(--tool-bg);
+            color: var(--primary-color);
+            box-shadow: var(--shadow-normal);
+            border: 1px solid #D4AF37;
+            border-radius: var(--radius-lg);
+        }
+        .feature-card.doc .feature-icon {
+            background: #eaf1fb;
+            color: var(--primary-color);
+            border-radius: 12px 12px 0 12px;
+            padding: 10px 12px 8px 10px;
+            font-size: 2.1rem;
+            box-shadow: 0 2px 8px rgba(46,111,242,0.10);
+        }
+        .feature-title {
+            font-size: 16px;
+            font-weight: 600;
+            margin-bottom: 8px;
+            color: var(--text-dark);
+            text-align: left;
+        }
+        .feature-desc {
+            font-size: 12px;
+            font-weight: 400;
+            opacity: 0.92;
+            color: var(--text-medium);
+            line-height: 1.6;
+        }
+        
+        /* 返回顶部按钮 */
+        #backToTop { 
+            position: fixed; 
+            right: 2rem; 
+            bottom: 2rem; 
+            background: var(--secondary-color); 
+            color: #fff; 
+            border: none; 
+            border-radius: 50%; 
+            width: 48px; 
+            height: 48px; 
+            font-size: 1.5rem; 
+            display: none; 
+            align-items: center; 
+            justify-content: center; 
+            z-index: 2000; 
+            box-shadow: 0 2px 8px rgba(0,0,0,0.15); 
+            cursor: pointer; 
+            transition: background var(--transition); 
+        }
+        #backToTop:hover { 
+            background: var(--primary-color); 
+        }
+        
+        /* 头图 */
+        .hero { 
+            background: linear-gradient(135deg, var(--primary-color), var(--secondary-color)); 
+            color: #fff; 
+            padding: 8rem 2rem 4rem; 
+            text-align: center; 
+            position: relative; 
+            overflow: hidden; 
+        }
+        .hero::before { 
+            content: ''; 
+            position: absolute; 
+            top: 0; 
+            left: 0; 
+            width: 100%; 
+            height: 100%; 
+            background: url('https://images.unsplash.com/photo-1450101499163-c8848c66ca85?ixlib=rb-1.2.1&auto=format&fit=crop&w=1350&q=80') center/cover; 
+            opacity: 0.18; 
+            z-index: 0; 
+        }
+        .hero-content { 
+            position: relative; 
+            z-index: 1; 
+            max-width: 800px; 
+            margin: 0 auto; 
+        }
+        .hero h1 { 
+            font-size: 2.7rem; 
+            margin-bottom: 1.2rem; 
+        }
+        .hero p { 
+            font-size: 1.25rem; 
+            margin-bottom: 2.2rem; 
+        }
+        .hero .btn { 
+            font-size: 1.1rem; 
+        }
+        
+        /* 按钮 */
+        .btn { 
+            display: inline-block; 
+            background: var(--primary-color); 
+            color: #fff; 
+            padding: 0.8rem 1.8rem; 
+            border-radius: var(--radius-lg); 
+            text-decoration: none; 
+            font-weight: bold; 
+            transition: all var(--transition); 
+            border: none; 
+            cursor: pointer; 
+            margin: 0.2rem 0.2rem; 
+        }
+        .btn:hover { 
+            background: var(--secondary-color); 
+            transform: translateY(-2px); 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+        }
+        
+        /* 主要内容区块通用样式 */
+        section { 
+            padding: 4rem 2rem; 
+        }
+        .section-title { 
+            text-align: center; 
+            margin-bottom: 2.5rem; 
+        }
+        .section-title h2 { 
+            font-size: 2rem; 
+            color: var(--primary-color); 
+            display: inline-block; 
+            padding-bottom: 0.5rem; 
+            position: relative; 
+        }
+        .section-title h2::after { 
+            content: ''; 
+            position: absolute; 
+            width: 50px; 
+            height: 3px; 
+            background: var(--secondary-color); 
+            bottom: 0; 
+            left: 50%; 
+            transform: translateX(-50%); 
+        }
+        
+        /* 服务领域 */
+        .services-grid { 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); 
+            gap: 2rem; 
+            max-width: 1200px; 
+            margin: 0 auto; 
+        }
+        .service-card { 
+            background: #fff; 
+            border-radius: var(--radius-lg); 
+            overflow: hidden; 
+            box-shadow: 0 5px 15px rgba(0,0,0,0.08); 
+            transition: all var(--transition); 
+            position: relative; 
+        }
+        .service-card:hover { 
+            transform: translateY(-8px) scale(1.03); 
+            box-shadow: 0 15px 30px rgba(0,0,0,0.13); 
+        }
+        .service-card img { 
+            width: 100%; 
+            height: 160px; 
+            object-fit: cover; 
+        }
+        .service-content { 
+            padding: 1.2rem; 
+        }
+        .service-content h3 { 
+            color: var(--primary-color); 
+            margin-bottom: 0.5rem; 
+        }
+        .service-content p { 
+            color: #666; 
+            margin-bottom: 1rem; 
+        }
+        .service-content .btn { 
+            font-size: 0.95rem; 
+        }
+        
+        /* 弹窗 */
+        .modal { 
+            display: none; 
+            position: fixed; 
+            z-index: 3000; 
+            left: 0; 
+            top: 0; 
+            width: 100vw; 
+            height: 100vh; 
+            overflow: auto; 
+            background: rgba(44,62,80,0.18); 
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-content { 
+            background: #fff; 
+            margin: 5% auto; 
+            padding: 2rem; 
+            border-radius: var(--radius-lg); 
+            max-width: 500px; 
+            box-shadow: 0 8px 32px rgba(0,0,0,0.18); 
+            position: relative; 
+            width: 90%;
+        }
+        .close-modal { 
+            position: absolute; 
+            top: 1rem; 
+            right: 1.2rem; 
+            font-size: 1.5rem; 
+            color: var(--primary-color); 
+            background: none; 
+            border: none; 
+            cursor: pointer; 
+        }
+        
+        /* 页脚 */
+        .footer { 
+            background: var(--primary-color); 
+            color: #fff; 
+            padding: 3rem 2rem 1.5rem; 
+            text-align: center; 
+        }
+        .footer-content { 
+            max-width: 1200px; 
+            margin: 0 auto; 
+            display: grid; 
+            grid-template-columns: repeat(auto-fit, minmax(200px, 1fr)); 
+            gap: 2rem; 
+            text-align: left; 
+        }
+        .footer-column h3 { 
+            margin-bottom: 1.2rem; 
+            position: relative; 
+            padding-bottom: 0.5rem; 
+        }
+        .footer-column h3::after { 
+            content: ''; 
+            position: absolute; 
+            width: 40px; 
+            height: 2px; 
+            background: var(--secondary-color); 
+            bottom: 0; 
+            left: 0; 
+        }
+        .footer-column ul { 
+            list-style: none; 
+            padding: 0;
+        }
+        .footer-column li { 
+            margin-bottom: 0.5rem; 
+        }
+        .footer-column a { 
+            color: #bbb; 
+            text-decoration: none; 
+            transition: color var(--transition); 
+        }
+        .footer-column a:hover { 
+            color: #fff; 
+        }
+        .footer-social { 
+            margin-top: 1.2rem; 
+        }
+        .footer-social a { 
+            color: var(--primary-color); 
+            margin-right: 1rem; 
+            font-size: 1.3rem; 
+            transition: color var(--transition); 
+        }
+        .footer-social a:hover { 
+            color: var(--secondary-color); 
+        }
+        .copyright { 
+            margin-top: 2rem; 
+            padding-top: 1.2rem; 
+            border-top: 1px solid rgba(255,255,255,0.1); 
+            color: #bbb; 
+            font-size: 0.95rem; 
+            text-align: center; 
+        }
+        
+        /* 响应式 */
+        @media (max-width: 900px) { 
+            .navbar-flex { 
+                flex-direction: column; 
+                gap: 1rem;
+            } 
+            .navbar-center { 
+                margin-top: 1rem; 
+            } 
+            .services-grid { 
+                grid-template-columns: 1fr; 
+            } 
+            .card-grid {
+                grid-template-columns: 1fr;
+            }
+            .ai-card {
+                flex-direction: column;
+                text-align: center;
+            }
+        }
+        @media (max-width: 600px) { 
+            .hero h1 { 
+                font-size: 1.5rem; 
+            } 
+            .section-title h2 { 
+                font-size: 1.2rem; 
+            } 
+            .modal-content { 
+                padding: 1rem; 
+            } 
+            .navbar-center {
+                flex-wrap: wrap;
+                justify-content: center;
+            }
+        }
+        
+        /* 曲线分割SVG */
+        .curve-divider { 
+            display: block; 
+            width: 100%; 
+            height: 60px; 
+            line-height: 0; 
+        }
+        
+        /* 卡片美化 */
+        .blue-card, .result-card, .pretty-form {
+            position: relative;
+            box-shadow: 0 8px 32px rgba(24,154,211,0.13), 0 1.5px 8px rgba(0,0,0,0.04);
+            background: linear-gradient(135deg, var(--primary-color) 60%, var(--secondary-color) 100%);
+            animation: fadeInUp 0.8s cubic-bezier(.23,1.01,.32,1) both;
+        }
+        @keyframes fadeInUp {
+            0% { opacity: 0; transform: translateY(40px) scale(0.98); }
+            100% { opacity: 1; transform: translateY(0) scale(1); }
+        }
+        .section-illustration {
+            filter: drop-shadow(0 4px 16px rgba(24,154,211,0.10));
+            transition: transform 0.5s cubic-bezier(.23,1.01,.32,1);
+        }
+        .section-illustration:hover {
+            transform: scale(1.08) rotate(-2deg);
+        }
+        
+        /* 法律元素动画icon */
+        .law-anim {
+            position: absolute;
+            right: 24px;
+            top: 24px;
+            font-size: 2.5rem;
+            color: var(--primary-color);
+            opacity: 0.13;
+            animation: lawFloat 3s infinite alternate cubic-bezier(.23,1.01,.32,1);
+            pointer-events: none;
+        }
+        @keyframes lawFloat {
+            0% { transform: translateY(0) scale(1); }
+            100% { transform: translateY(-18px) scale(1.08); }
+        }
+        
+        /* 表单美化 */
+        .pretty-form { 
+            background: #fff; 
+            color: var(--primary-color); 
+        }
+        .pretty-form label { 
+            font-weight: bold; 
+            color: var(--secondary-color); 
+        }
+        .pretty-form input, .pretty-form textarea, .pretty-form select {
+            width: 100%; 
+            padding: 0.7rem; 
+            border: 1.5px solid var(--secondary-color); 
+            border-radius: 14px; 
+            margin-top: 0.3rem; 
+            margin-bottom: 1rem; 
+            font-size: 1rem; 
+            background: #f0f6ff; 
+            transition: border var(--transition); 
+        }
+        .pretty-form input:focus, .pretty-form textarea:focus, .pretty-form select:focus { 
+            border: 1.5px solid var(--secondary-color); 
+            outline: none; 
+        }
+        .pretty-form button { 
+            background: linear-gradient(90deg, var(--secondary-color), var(--primary-color)); 
+            color: #fff; 
+            border: none; 
+            border-radius: 14px; 
+            padding: 0.7rem 2rem; 
+            font-size: 1.1rem; 
+            font-weight: bold; 
+            box-shadow: 0 2px 8px rgba(24,154,211,0.10); 
+            transition: background var(--transition); 
+        }
+        .pretty-form button:hover { 
+            background: linear-gradient(90deg, var(--primary-color), var(--secondary-color)); 
+        }
+        
+        /* 结果展示美化 */
+        .result-card { 
+            background: linear-gradient(120deg, var(--secondary-color) 60%, var(--primary-color) 100%); 
+            color: #fff; 
+            border-radius: var(--radius-lg); 
+            box-shadow: var(--shadow-normal); 
+            padding: 1.5rem; 
+            margin-top: 1.5rem; 
+            position: relative; 
+        }
+        .result-card .icon { 
+            font-size: 2rem; 
+            margin-bottom: 0.5rem; 
+            color: #fff; 
+        }
+        
+        /* 区块标题美化 */
+        .section-title h2 { 
+            color: var(--primary-color); 
+            letter-spacing: 2px; 
+        }
+        
+        /* AI思考动画 */
+        @keyframes thinking {
+            0%, 60%, 100% { transform: translateY(0); opacity: 1; }
+            30% { transform: translateY(-10px); opacity: 0.7; }
+        }
+        
+        /* 旋转动画 */
+        @keyframes spin {
+            0% { transform: rotate(0deg); }
+            100% { transform: rotate(360deg); }
+        }
+    </style>
+</head>
+<body>
+    <!-- 顶部导航栏 -->
+    <nav class="navbar" style="height:60px;">
+        <div class="navbar-flex">
+            <div class="navbar-left" style="height:50px;display:flex;align-items:center;">
+                <span class="navbar-brand" style="font-size:2.2rem;font-weight:400;color:#fff;text-shadow:2px 2px 4px rgba(0,0,0,0.3);margin-right:20px;font-family:'Ma Shan Zheng', cursive;letter-spacing:2px;">法海</span>
+            </div>
+            <div class="navbar-center" style="display:flex;align-items:center;height:60px;">
+                <div style="display:flex;align-items:center;background:#f6faff;border:1.5px solid #eaf1fb;border-radius:18px;padding:0 8px;gap:0.5rem;">
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">首页</button>
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">法搜</button>
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">小理AI</button>
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">发现</button>
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">律师函</button>
+                    <button class="navbar-btn" style="background:none;border:none;color:var(--primary-color);font-size:15px;font-weight:600;padding:0.3rem 1.1rem;">知识产权库</button>
+                </div>
+            </div>
+            <div class="navbar-right">
+                <button class="navbar-btn"><i class="fa fa-mobile-alt"></i> APP下载</button>
+                <button class="navbar-btn"><i class="fa fa-weixin"></i> 小程序</button>
+                <div class="navbar-dropdown">
+                    <button class="navbar-btn"><i class="fa fa-cog"></i> 更多</button>
+                    <div class="navbar-dropdown-content">
+                        <a href="#">切换为专业版</a>
+                    </div>
+                </div>
+                <div class="navbar-search精简">
+                    <i class="fa fa-search" style="width:24px;color:var(--primary-color);"></i>
+                    <input type="text" placeholder="搜索..." style="border:none;background:transparent;padding:0.5rem;width:120px;outline:none;color:var(--primary-color);">
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- 主交互区 -->
+    <div class="main-interact" id="mainInteract">
+        <!-- 模型交互模块 -->
+        <div class="ai-card">
+            <div style="flex:1;">
+                <div class="ai-card-title">嗨～我是小理 AI 法律大模型</div>
+                <div class="ai-card-desc">我可以帮您解答法律问题、起草审查合同、分析法律争议、查找法规案例，快来问问我吧～</div>
+                <div class="ai-input-row">
+                    <button id="aiSearchBtn" style="width:100%;padding:1.2rem 0;font-size:1.2rem;font-weight:700;background:linear-gradient(90deg,var(--primary-color),var(--secondary-color));color:#fff;border:none;border-radius:var(--radius-md);box-shadow:0 4px 12px rgba(46,111,242,0.2);cursor:pointer;transition:transform 0.2s, box-shadow 0.2s;">点此进入AI对话</button>
+                </div>
+            </div>
+            <img src="https://via.placeholder.com/200x140?text=法律场景插图" alt="法律场景插图" style="height:140px;display:block;border-radius:8px;">
+        </div>
+        
+        <!-- 核心功能卡片区 -->
+        <div class="card-grid">
+            <!-- 合同相关（左侧紫色卡片组） -->
+            <div style="display:flex;flex-direction:column;gap:1.2rem;height:100%;background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-normal);">
+                <!-- 高风险案例分析 -->
+                <div class="feature-card contract" style="height:100%;cursor:pointer;" onclick="openRiskAnalysis()">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">高风险案例分析</div>
+                        <div class="feature-desc">识别出海业务潜在法律风险</div>
+                    </div>
+                </div>
+                
+                <!-- 相似案件匹配 -->
+                <div class="feature-card contract" style="height:100%;cursor:pointer;" onclick="openCaseMatching()">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">相似案件匹配</div>
+                        <div class="feature-desc">基于AI技术的智能案例匹配</div>
+                    </div>
+                </div>
+                
+                <!-- 税务计算 -->
+                <div class="feature-card contract" style="height:100%;cursor:pointer;" onclick="openTaxCalculation()">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">税务计算</div>
+                        <div class="feature-desc">小微企业出海税务快速计算</div>
+                    </div>
+                </div>
+            </div>
+             <!-- 结果展示区域 -->
+<div id="resultsSection" style="display: none;">
+    <!-- 法律要素提取结果 -->
+    <div class="card">
+        <div class="card-header d-flex justify-content-between align-items-center">
+            <span><i class="fas fa-list-check me-2"></i>提取的法律要素</span>
+            <span class="badge bg-light text-dark">双击展开/收起</span>
+        </div>
+        <div class="card-body">
+            <ul class="nav nav-tabs" id="elementsTab" role="tablist">
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link active" id="basic-tab" data-bs-toggle="tab" data-bs-target="#basic" type="button" role="tab">
+                        <i class="fas fa-layer-group me-1"></i>基础要素
+                    </button>
+                </li>
+                <li class="nav-item" role="presentation">
+                    <button class="nav-link" id="core-tab" data-bs-toggle="tab" data-bs-target="#core" type="button" role="tab">
+                        <i class="fas fa-star me-1"></i>核心要素
+                    </button>
+                </li>
+            </ul>
+            <div class="tab-content" id="elementsTabContent">
+                <div class="tab-pane fade show active" id="basic" role="tabpanel">
+                    <div id="elementsResult" class="mt-3"></div>
+                </div>
+                <div class="tab-pane fade" id="core" role="tabpanel">
+                    <div id="coreElementsResult" class="mt-3"></div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- 相似案例匹配结果 -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-clone me-2"></i>匹配的相似案例</h5>
+        </div>
+        <div class="card-body">
+            <div id="similarCasesResults"></div>
+        </div>
+    </div>
+
+    <!-- 判决预测结果 -->
+    <div class="card">
+        <div class="card-header">
+            <h5 class="mb-0"><i class="fas fa-chart-line me-2"></i>判决预测结果</h5>
+        </div>
+        <div class="card-body">
+            <div id="judgmentPrediction"></div>
+        </div>
+    </div>
+</div>
+            <!-- 问律师（中间蓝色卡片） -->
+            <div style="display:flex;flex-direction:column;gap:1.2rem;align-items:stretch;height:100%;background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-normal);">
+                <div class="feature-card lawyer" style="height:100%;min-height:0;background-image:url('lawyer_bg_texture.svg');background-size:cover;background-position:center;position:relative;">
+                    <img src="https://via.placeholder.com/40x40?text=图标" alt="法律对话图标" style="position:absolute;top:16px;right:16px;width:40px;height:40px;opacity:0.25;pointer-events:none;">
+                    <span class="feature-icon"><i class="fa-solid fa-comments"></i></span>
+                    <div class="feature-title">问律师</div>
+                    <div class="feature-desc">实时连接专业律师，为您解答各类法律疑问</div>
+                    <div class="lawyer-list" id="lawyer-list">
+                        <div class="lawyer-item">
+                            <img src="https://picsum.photos/100/100?random=1" alt="律师头像" class="lawyer-avatar">
+                            <div class="lawyer-info">
+                                <span class="lawyer-name">范腾飞</span>
+                                <span class="lawyer-org">上海邦本律师事务所</span>
+                                <span class="lawyer-spec">劳动人事、合同、婚姻家庭</span>
+                            </div>
+                        </div>
+                        <div class="lawyer-item">
+                            <img src="https://picsum.photos/100/100?random=2" alt="律师头像" class="lawyer-avatar">
+                            <div class="lawyer-info">
+                                <span class="lawyer-name">李晓明</span>
+                                <span class="lawyer-org">北京德和衡律师事务所</span>
+                                <span class="lawyer-spec">知识产权、公司法、争议解决</span>
+                            </div>
+                        </div>
+                        <button class="lawyer-switch">换一换</button>
+                    </div>
+                </div>
+            </div>
+            
+            <!-- 文书与分析类（右侧浅色卡片组） -->
+            <div style="display:flex;flex-direction:column;gap:1.2rem;height:100%;background:var(--bg-card);border-radius:var(--radius-lg);padding:1.5rem;box-shadow:var(--shadow-normal);">
+                <div class="feature-card doc" style="height:100%;">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">文书生成</div>
+                        <div class="feature-desc">快速起草公司章程、股权激励计划、起诉状等文书</div>
+                    </div>
+                </div>
+                <div class="feature-card doc" style="height:100%;cursor:pointer;transition:all 0.3s ease;" onclick="window.location.href='http://localhost:5000'" onmouseover="this.style.transform='translateY(-2px)';this.style.boxShadow='0 8px 25px rgba(37,99,235,0.15)'" onmouseout="this.style.transform='translateY(0)';this.style.boxShadow='var(--shadow-normal)'">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">文本分析</div>
+                        <div class="feature-desc">快速解析文档内容，提炼文书观点，文书分析轻松高效</div>
+                    </div>
+                </div>
+                <div class="feature-card doc" style="height:100%;">
+                    <span class="feature-icon"><i class="fa-solid fa-file-alt"></i></span>
+                    <div>
+                        <div class="feature-title">合规咨询</div>
+                        <div class="feature-desc">提供专业的合规咨询和分析服务</div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+
+    <!-- AI对话界面，初始隐藏 -->
+    <div id="chatAIPage" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;background-image:url('ai_chat_background.svg');background-size:cover;background-position:center;">
+      <div style="width:100vw;height:100vh;display:flex;flex-direction:column;background:#fff;">
+        <!-- 顶部导航栏 -->
+        <div style="height:60px;background:linear-gradient(90deg,#2E6FF2,#646CFF);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 2.2rem;font-size:22px;font-weight:800;letter-spacing:2px;box-shadow:0 2px 12px rgba(46,111,242,0.07);">
+          <div style="display:flex;align-items:center;gap:1rem;">
+            <div style="width:40px;height:40px;background:rgba(255,255,255,0.2);border-radius:50%;display:flex;align-items:center;justify-content:center;">
+              <i class="fa-solid fa-robot" style="font-size:20px;"></i>
+            </div>
+          <span>明法通途 · 智能AI助手</span>
+        </div>
+          <button onclick="window.location.hash=''" style="background:none;border:none;color:#fff;font-size:32px;cursor:pointer;line-height:1;transition:all 0.3s;" onmouseover="this.style.color='#ffd700'" onmouseout="this.style.color='#fff'">×</button>
+        </div>
+        
+        <!-- 聊天区域 -->
+        <div style="flex:1;display:flex;flex-direction:column;overflow:hidden;">
+          <!-- 消息列表 -->
+          <div id="chatMessages" style="flex:1;overflow-y:auto;padding:1.5rem;background:#f8fafc;">
+            <!-- 欢迎消息 -->
+            <div style="display:flex;align-items:flex-start;margin-bottom:1.5rem;">
+              <div style="width:48px;height:48px;margin-right:1rem;flex-shrink:0;">
+                <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=96&h=96&fit=crop&crop=face&facepad=2&bg=6366f1" 
+                     alt="AI助手头像" 
+                     style="width:100%;height:100%;border-radius:50%;border:3px solid #646CFF;object-fit:cover;box-shadow:0 4px 12px rgba(100,108,255,0.3);">
+              </div>
+              <div style="background:linear-gradient(135deg,#646CFF,#2E6FF2);color:#fff;padding:1rem 1.5rem;border-radius:18px 18px 18px 6px;max-width:80%;box-shadow:0 4px 12px rgba(100,108,255,0.2);">
+                <div style="font-weight:600;margin-bottom:0.5rem;">小理AI</div>
+                <div>您好！我是明法通途的AI法律助手。我可以帮您解答法律问题、起草审查合同、分析法律争议、查找法规案例。请问有什么可以帮助您的吗？</div>
+              </div>
+            </div>
+          </div>
+          
+          <!-- 输入区域 -->
+          <div style="background:#fff;border-top:1px solid #e2e8f0;padding:1.5rem;">
+            <div style="display:flex;gap:1rem;align-items:flex-end;">
+              <!-- 输入框 -->
+              <div style="flex:1;position:relative;">
+                <textarea id="chatInput"
+                         placeholder="请输入您的法律问题..."
+                         style="width:100%;min-height:56px;max-height:120px;padding:1rem 3rem 1rem 1.5rem;border:2px solid #e2e8f0;border-radius:28px;font-size:16px;line-height:1.5;resize:none;outline:none;background:#f1f5f9;color:#1a202c;transition:all 0.3s;font-family:inherit;"
+                         onfocus="this.style.borderColor='#646CFF';this.style.background='#ffffff';"
+                         onblur="this.style.borderColor='#e2e8f0';this.style.background='#f1f5f9';"
+                         onkeydown="if(event.key==='Enter'&&!event.shiftKey){event.preventDefault();sendMessage();}"></textarea>
+                <button onclick="sendMessage()" 
+                        style="position:absolute;right:8px;top:50%;transform:translateY(-50%);width:40px;height:40px;background:linear-gradient(135deg,#646CFF,#2E6FF2);color:#fff;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;box-shadow:0 2px 8px rgba(100,108,255,0.3);"
+                        onmouseover="this.style.transform='translateY(-50%) scale(1.1)'"
+                        onmouseout="this.style.transform='translateY(-50%) scale(1)'">
+                  <i class="fa-solid fa-paper-plane" style="font-size:16px;"></i>
+                </button>
+              </div>
+              
+              <!-- 功能按钮 -->
+              <div style="display:flex;gap:0.5rem;">
+                <button onclick="clearChat()" 
+                        style="width:48px;height:48px;background:#f1f5f9;color:#64748b;border:none;border-radius:50%;cursor:pointer;display:flex;align-items:center;justify-content:center;transition:all 0.3s;"
+                        title="清空对话"
+                        onmouseover="this.style.background='#e2e8f0'"
+                        onmouseout="this.style.background='#f1f5f9'">
+                  <i class="fa-solid fa-trash-can" style="font-size:16px;"></i>
+                </button>
+              </div>
+            </div>
+            
+            <!-- 提示文字 -->
+            <div style="margin-top:1rem;text-align:center;color:#64748b;font-size:14px;">
+              <span style="margin-right:1rem;">💡 您可以询问合同、法律条文、案例分析等问题</span>
+              <span>按 Enter 发送，Shift+Enter 换行</span>
+            </div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 右侧悬浮按钮 -->
+    <div style="position:fixed;right:2.2rem;bottom:5.5rem;z-index:999;display:flex;flex-direction:column;gap:1.2rem;">
+        <button style="background:#2563eb;color:#fff;border:none;border-radius:50%;width:54px;height:54px;box-shadow:0 4px 18px rgba(37,99,235,0.13);font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;" title="在线客服"><i class="fa-solid fa-headset"></i></button>
+        <button style="background:#fff;color:#2563eb;border:1.5px solid #2563eb;border-radius:50%;width:54px;height:54px;box-shadow:0 4px 18px rgba(37,99,235,0.10);font-size:1.5rem;display:flex;align-items:center;justify-content:center;cursor:pointer;" title="意见反馈"><i class="fa-solid fa-comment-dots"></i></button>
+    </div>
+
+    <!-- 底部信息区 -->
+    <footer style="background:#fff;margin-top:4rem;padding:2.5rem 0 1.5rem 0;box-shadow:0 -2px 12px rgba(24,154,211,0.07);">
+        <div style="max-width:1280px;margin:0 auto;display:flex;align-items:flex-start;justify-content:space-between;gap:2.5rem;">
+            <div style="flex:1;">
+                <div style="font-size:1.25rem;font-weight:700;color:#2563eb;margin-bottom:1.2rem;">明法通途 知未来</div>
+                <div style="display:flex;gap:2.5rem;">
+                    <div>
+                        <div style="font-weight:600;color:#2a3a5a;margin-bottom:0.7rem;">产品介绍</div>
+                        <ul style="list-style:none;padding:0;margin:0;color:#4b5a7a;font-size:1.02rem;">
+                            <li><a href="#" style="color:#2563eb;">法搜</a></li>
+                            <li><a href="#" style="color:#2563eb;">法讯</a></li>
+                            <li><a href="#" style="color:#2563eb;">法问</a></li>
+                            <li><a href="#" style="color:#2563eb;">观点</a></li>
+                        </ul>
+                    </div>
+                    <div>
+                        <div style="font-weight:600;color:#2a3a5a;margin-bottom:0.7rem;">联系我们</div>
+                        <div style="color:#4b5a7a;font-size:1.02rem;">咨询热线：0755 - 26907610</div>
+                        <div style="color:#4b5a7a;font-size:1.02rem;">投稿邮箱：admin@delilegal.com</div>
+                    </div>
+                </div>
+            </div>
+            <div style="display:flex;flex-direction:column;gap:1.2rem;align-items:center;">
+                <div style="width:90px;height:90px;background:#eaf1fb;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+                    <img src="https://via.placeholder.com/70x70?text=二维码1" alt="平台二维码1" style="width:70px;height:70px;">
+                </div>
+                <div style="width:90px;height:90px;background:#eaf1fb;border-radius:16px;display:flex;align-items:center;justify-content:center;">
+                    <img src="https://via.placeholder.com/70x70?text=二维码2" alt="平台二维码2" style="width:70px;height:70px;">
+                </div>
+            </div>
+        </div>
+        <div style="text-align:center;color:#b0b8c9;font-size:0.98rem;margin-top:2rem;">© 2024 明法通途. 保留所有权利.</div>
+    </footer>
+
+    <!-- 知识库搜索界面，初始隐藏 -->
+    <div id="searchPage" style="display:none;position:fixed;top:0;left:0;width:100vw;height:100vh;z-index:9999;background:linear-gradient(120deg, var(--bg-light) 60%, #eaf1fb 100%);">
+      <div style="width:100vw;height:100vh;display:flex;flex-direction:column;background:#fff;">
+        <div style="height:60px;background:linear-gradient(90deg,#2E6FF2,#646CFF);color:#fff;display:flex;align-items:center;justify-content:space-between;padding:0 2.2rem;font-size:22px;font-weight:800;letter-spacing:2px;box-shadow:0 2px 12px rgba(46,111,242,0.07);">
+          <span>明法通途 · 法搜知识库</span>
+          <button onclick="window.location.hash=''" style="background:none;border:none;color:#fff;font-size:32px;cursor:pointer;line-height:1;">×</button>
+        </div>
+        <div style="flex:1;display:flex;flex-direction:column;align-items:center;justify-content:center;">
+          <div style="width:100%;max-width:520px;padding:2.5rem 2rem 1.5rem 2rem;background:#f6faff;border-radius:28px;box-shadow:0 8px 32px rgba(46,111,242,0.10);">
+            <div style="font-size:1.3rem;font-weight:700;color:var(--primary-color);margin-bottom:1.2rem;text-align:center;">知识库智能搜索</div>
+            <div style="display:flex;gap:1rem;align-items:center;">
+              <input id="kbSearchInput" type="text" placeholder="请输入要检索的法律知识、条文、案例..." style="flex:1;padding:1.1rem 1.2rem;border-radius:18px;border:1.5px solid #dbeafe;font-size:16px;background:#fff;outline:none;">
+              <button id="kbSearchBtn" style="background:linear-gradient(90deg,#2E6FF2,#646CFF);color:#fff;border:none;border-radius:18px;padding:0.9rem 2.1rem;font-weight:700;font-size:16px;box-shadow:0 2px 8px rgba(46,111,242,0.10);cursor:pointer;transition:background 0.2s;">搜索</button>
+            </div>
+            <div id="kbSearchResult" style="margin-top:2rem;"></div>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- 功能弹窗 -->
+    <div id="functionModal" class="modal" style="display:none;">
+        <div class="modal-content" style="max-width:800px;width:90%;max-height:85vh;overflow-y:auto;">
+            <button class="close-modal" onclick="closeModal()">×</button>
+            <h3 id="modalTitle" style="font-size:1.5rem;font-weight:700;color:var(--primary-color);margin-bottom:1.5rem;"></h3>
+            <div id="modalContent">
+                <!-- 动态内容 -->
+            </div>
+        </div>
+    </div>
+
+    <!-- 动画与交互脚本 -->
+    <script>
+        // 卡片hover动画已由CSS实现
+        // "换一换"按钮模拟切换律师
+        const lawyers = [
+            [
+                {name:'范腾飞',org:'上海邦本律师事务所',spec:'劳动人事、合同、婚姻家庭',img:'https://picsum.photos/100/100?random=1'},
+                {name:'李晓明',org:'北京德和衡律师事务所',spec:'知识产权、公司法、争议解决',img:'https://picsum.photos/100/100?random=2'}
+            ],
+            [
+                {name:'王磊',org:'广东广信君达律师事务所',spec:'刑事辩护、企业合规',img:'https://picsum.photos/100/100?random=3'},
+                {name:'张婷',org:'上海市锦天城律师事务所',spec:'房地产、投融资',img:'https://picsum.photos/100/100?random=4'}
+            ]
+        ];
+        let idx = 0;
+        document.querySelector('.lawyer-switch').onclick = function(){
+            idx = 1 - idx;
+            const list = document.querySelectorAll('.lawyer-list .lawyer-item');
+            list.forEach((el, i) => {
+                el.querySelector('img').src = lawyers[idx][i].img;
+                el.querySelector('.lawyer-name').innerText = lawyers[idx][i].name;
+                el.querySelector('.lawyer-org').innerText = lawyers[idx][i].org;
+                el.querySelector('.lawyer-spec').innerText = lawyers[idx][i].spec;
+            });
+        };
+        
+        // 搜索栏按钮跳转到AI对话
+        const aiSearchBtn = document.getElementById('aiSearchBtn');
+        aiSearchBtn.onclick = function() {
+            window.location.hash = '#/chat-ai';
+        };
+        
+        // hash变化时切换显示
+        function handleHashChange() {
+            const main = document.getElementById('mainInteract');
+            const chat = document.getElementById('chatAIPage');
+            const search = document.getElementById('searchPage');
+            
+            if(window.location.hash === '#/chat-ai') {
+                main.style.display = 'none';
+                chat.style.display = 'flex';
+                search.style.display = 'none';
+            } else if(window.location.hash === '#/search') {
+                main.style.display = 'none';
+                chat.style.display = 'none';
+                search.style.display = 'block';
+            } else {
+                main.style.display = 'block';
+                chat.style.display = 'none';
+                search.style.display = 'none';
+            }
+        }
+        
+        window.addEventListener('hashchange', handleHashChange);
+        window.addEventListener('DOMContentLoaded', handleHashChange);
+        
+        // 知识库搜索按钮逻辑
+        const kbSearchBtn = document.getElementById('kbSearchBtn');
+        const kbSearchInput = document.getElementById('kbSearchInput');
+        const kbSearchResult = document.getElementById('kbSearchResult');
+        
+        if(kbSearchBtn) {
+            kbSearchBtn.onclick = async function() {
+                const q = kbSearchInput.value.trim();
+                if(!q) { 
+                    kbSearchResult.innerHTML = '<div style="color:#f44336;">请输入搜索内容</div>'; 
+                    return; 
+                }
+                
+                kbSearchResult.innerHTML = '<div style="color:#888;">正在检索...</div>';
+                
+                try {
+                    const res = await fetch('http://127.0.0.1:5000/kb_search', {
+                        method: 'POST',
+                        headers: {'Content-Type': 'application/json'},
+                        body: JSON.stringify({query: q})
+                    });
+                    
+                    const data = await res.json();
+                    
+                    if(data && data.results && data.results.length) {
+                        kbSearchResult.innerHTML = data.results.map(item => 
+                            `<div style='background:#fff;border-radius:14px;padding:1.1rem 1.2rem;margin-bottom:1.1rem;box-shadow:0 2px 8px rgba(46,111,242,0.06);'>
+                                <div style='font-weight:700;color:var(--primary-color);margin-bottom:0.5rem;'>${item.title||'无标题'}</div>
+                                <div style='color:#4b5a7a;'>${item.content||''}</div>
+                            </div>`
+                        ).join('');
+                    } else {
+                        kbSearchResult.innerHTML = '<div style="color:#888;">未找到相关内容</div>';
+                    }
+                } catch(e) {
+                    console.error('搜索失败:', e);
+                    kbSearchResult.innerHTML = '<div style="color:#f44336;">搜索失败，请稍后重试</div>';
+                }
+            };
+        }
+        
+        // 导航栏按钮跳转逻辑
+        const navbarBtns = document.querySelectorAll('.navbar-btn');
+        if(navbarBtns.length > 2) {
+            // 首页按钮
+            navbarBtns[0].onclick = function() { window.location.hash = ''; };
+            // 法搜按钮
+            navbarBtns[1].onclick = function() { window.location.hash = '#/search'; };
+            // 小理AI按钮
+            navbarBtns[2].onclick = function() { window.location.hash = '#/chat-ai'; };
+        }
+        
+        // AI聊天功能
+        function sendMessage() {
+            const input = document.getElementById('chatInput');
+            const message = input.value.trim();
+            
+            if (!message) return;
+            
+            // 添加用户消息
+            addMessage('user', message);
+            
+            // 清空输入框
+            input.value = '';
+            
+            // 模拟AI回复
+            setTimeout(() => {
+                addMessage('ai', '感谢您的提问。我是AI法律助手，目前处于演示阶段，实际功能正在开发中。如需使用完整功能，请联系平台客服。');
+            }, 1000);
+        }
+        
+        function addMessage(sender, text) {
+            const messagesContainer = document.getElementById('chatMessages');
+            const messageDiv = document.createElement('div');
+            messageDiv.style.display = 'flex';
+            messageDiv.style.alignItems = 'flex-start';
+            messageDiv.style.marginBottom = '1.5rem';
+            
+            if (sender === 'user') {
+                messageDiv.style.justifyContent = 'flex-end';
+                messageDiv.innerHTML = `
+                    <div style="background:#e2e8f0;color:#1a202c;padding:1rem 1.5rem;border-radius:18px 18px 6px 18px;max-width:80%;box-shadow:0 4px 12px rgba(0,0,0,0.1);">
+                        <div>${text}</div>
+                    </div>
+                    <div style="width:48px;height:48px;margin-left:1rem;flex-shrink:0;">
+                        <img src="https://via.placeholder.com/48x48?text=用户" 
+                             alt="用户头像" 
+                             style="width:100%;height:100%;border-radius:50%;object-fit:cover;">
+                    </div>
+                `;
+            } else {
+                messageDiv.style.justifyContent = 'flex-start';
+                messageDiv.innerHTML = `
+                    <div style="width:48px;height:48px;margin-right:1rem;flex-shrink:0;">
+                        <img src="https://images.unsplash.com/photo-1677442136019-21780ecad995?w=96&h=96&fit=crop&crop=face&facepad=2&bg=6366f1" 
+                             alt="AI助手头像" 
+                             style="width:100%;height:100%;border-radius:50%;border:3px solid #646CFF;object-fit:cover;box-shadow:0 4px 12px rgba(100,108,255,0.3);">
+                    </div>
+                    <div style="background:linear-gradient(135deg,#646CFF,#2E6FF2);color:#fff;padding:1rem 1.5rem;border-radius:18px 18px 18px 6px;max-width:80%;box-shadow:0 4px 12px rgba(100,108,255,0.2);">
+                        <div style="font-weight:600;margin-bottom:0.5rem;">小理AI</div>
+                        <div>${text}</div>
+                    </div>
+                `;
+            }
+            
+            messagesContainer.appendChild(messageDiv);
+            messagesContainer.scrollTop = messagesContainer.scrollHeight;
+        }
+        
+        function clearChat() {
+            const messagesContainer = document.getElementById('chatMessages');
+            // 保留第一条欢迎消息
+            const welcomeMessage = messagesContainer.firstElementChild;
+            messagesContainer.innerHTML = '';
+            messagesContainer.appendChild(welcomeMessage);
+        }
+        
+        // 模态框控制函数
+        function openRiskAnalysis() {
+            document.getElementById('modalTitle').textContent = '高风险案例分析';
+            document.getElementById('modalContent').innerHTML = `
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">业务场景描述</label>
+                    <input type="text" id="riskQueryInput" 
+                           placeholder="例如：去美国卖杯子 / 跨境电商刷单 / 海关扣留货物"
+                           style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;">
+                </div>
+                <button onclick="searchRisk()" 
+                        style="background:linear-gradient(135deg,var(--primary-color),var(--secondary-color));color:#fff;border:none;border-radius:var(--radius-md);padding:1rem 2rem;font-weight:600;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
+                    <i class="fas fa-search"></i>风险扫描
+                </button>
+                
+                <div id="riskLoading" style="display:none;text-align:center;padding:2rem;">
+                    <div style="width:40px;height:40px;border:4px solid var(--contract-bg-start);border-left:4px solid var(--secondary-color);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem;"></div>
+                    <p>正在分析全球合规风险...</p>
+                </div>
+                
+                <div id="riskResults" style="display:none;margin-top:2rem;">
+                    <h4 style="color:var(--primary-color);margin-bottom:1rem;">
+                        🔍 匹配到 <span id="matchedCount">0</span> 个相关风险案例
+                    </h4>
+                    
+                    <div style="margin-bottom:2rem;">
+                        <h5><i class="fas fa-fire"></i> 高风险案例推荐</h5>
+                        <div id="top5RiskCases"></div>
+                    </div>
+                    
+                    <div>
+                        <h5><i class="fas fa-tags"></i> 案由分类统计</h5>
+                        <div id="classificationResult"></div>
+                    </div>
+                </div>
+            `;
+            document.getElementById('functionModal').style.display = 'flex';
+        }
+
+        function openCaseMatching() {
+            document.getElementById('modalTitle').textContent = '相似案件匹配';
+            document.getElementById('modalContent').innerHTML = `
+                <div style="margin-bottom:1.5rem;">
+                    <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">法律案例文本</label>
+                    <textarea id="caseText" 
+                              placeholder="请输入法律案例文本，系统将自动匹配相似案例..."
+                              style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;min-height:120px;resize:vertical;"></textarea>
+                </div>
+                <button onclick="analyzeCase()" 
+                        style="background:linear-gradient(135deg,var(--primary-color),var(--secondary-color));color:#fff;border:none;border-radius:var(--radius-md);padding:1rem 2rem;font-weight:600;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
+                    <i class="fas fa-bolt"></i>开始匹配
+                </button>
+                
+                <div id="caseLoading" style="display:none;text-align:center;padding:2rem;">
+    <div style="width:40px;height:40px;border:4px solid var(--contract-bg-start);border-left:4px solid var(--secondary-color);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem;"></div>
+    <p>正在分析案例并匹配相似案件...</p>
+</div>
+
+<div id="similarCasesResultsContainer" style="display:none;margin-top:2rem;">
+    <h4 style="color:var(--primary-color);margin-bottom:1rem;">匹配结果</h4>
+    <div id="similarCasesContent"></div>
+</div>
+            `;
+            document.getElementById('functionModal').style.display = 'flex';
+        }
+
+        function openTaxCalculation() {
+            document.getElementById('modalTitle').textContent = '税务计算';
+            document.getElementById('modalContent').innerHTML = `
+                <div style="display:grid;grid-template-columns:1fr 1fr;gap:1rem;margin-bottom:1.5rem;">
+                    <div>
+                        <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">年度营收区间</label>
+                        <select id="revenueChoice" style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;">
+                            <option value="1">10万内</option>
+                            <option value="2">10-30万</option>
+                            <option value="3">30-50万</option>
+                            <option value="4">50-100万</option>
+                            <option value="5">100万以上</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">纳税人类型</label>
+                        <select id="taxpayerType" style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;">
+                            <option value="1">小规模纳税人</option>
+                            <option value="2">一般纳税人</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">境内营收区间</label>
+                        <select id="domesticRevenueChoice" style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;">
+                            <option value="1">10万内</option>
+                            <option value="2">10-30万</option>
+                            <option value="3">30-50万</option>
+                            <option value="4">50-100万</option>
+                            <option value="5">100万以上</option>
+                        </select>
+                    </div>
+                    
+                    <div>
+                        <label style="display:block;font-weight:600;color:var(--primary-color);margin-bottom:0.5rem;">员工月薪区间</label>
+                        <select id="salaryChoice" style="width:100%;padding:1rem;border:2px solid var(--contract-bg-start);border-radius:var(--radius-md);font-size:1rem;">
+                            <option value="1">5000内</option>
+                            <option value="2">5000-1万</option>
+                            <option value="3">1-3万</option>
+                            <option value="4">3万以上</option>
+                        </select>
+                    </div>
+                </div>
+                
+                <button onclick="calculateTax()" 
+                        style="background:linear-gradient(135deg,var(--primary-color),var(--secondary-color));color:#fff;border:none;border-radius:var(--radius-md);padding:1rem 2rem;font-weight:600;font-size:1rem;cursor:pointer;display:flex;align-items:center;gap:0.5rem;">
+                    <i class="fas fa-calculator"></i>计算税额
+                </button>
+                
+                <div id="taxLoading" style="display:none;text-align:center;padding:2rem;">
+                    <div style="width:40px;height:40px;border:4px solid var(--contract-bg-start);border-left:4px solid var(--secondary-color);border-radius:50%;animation:spin 1s linear infinite;margin:0 auto 1rem;"></div>
+                    <p>正在计算税额...</p>
+                </div>
+                
+                <div id="taxResults" style="display:none;margin-top:2rem;">
+                    <h4 style="color:var(--primary-color);margin-bottom:1rem;">税务计算结果</h4>
+                    <div style="background:var(--tool-bg);border-radius:var(--radius-md);padding:1.5rem;border-left:4px solid var(--accent-color);">
+                        <table style="width:100%;border-collapse:collapse;">
+                            <tr>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;"><strong>企业所得税</strong></td>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;" id="corporateTax">-</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;"><strong>增值税</strong></td>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;" id="vatAmount">-</td>
+                            </tr>
+                            <tr>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;"><strong>个人所得税</strong></td>
+                                <td style="padding:0.5rem;border-bottom:1px solid #eee;" id="withholdingTax">-</td>
+                            </tr>
+                            <tr style="background:var(--contract-bg-start);">
+                                <td style="padding:0.5rem;"><strong>总税额</strong></td>
+                                <td style="padding:0.5rem;" id="totalTax"><strong>-</strong></td>
+                            </tr>
+                        </table>
+                    </div>
+                </div>
+            `;
+            document.getElementById('functionModal').style.display = 'flex';
+        }
+
+        function closeModal() {
+            document.getElementById('functionModal').style.display = 'none';
+        }
+
+        // 点击模态框外部关闭
+        document.getElementById('functionModal').addEventListener('click', function(e) {
+            if (e.target === this) {
+                closeModal();
+            }
+        });
+
+        // 功能实现
+        async function searchRisk() {
+          const query = document.getElementById('riskQueryInput').value.trim();
+          if (!query) {
+              alert('请输入业务场景描述');
+              return;
+          }
+          
+          const loading = document.getElementById('riskLoading');
+          const results = document.getElementById('riskResults');
+          
+          loading.style.display = 'block';
+          results.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/similarity_search', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ query })
+        });
+        
+        const data = await response.json();
+        
+        if (data.error) throw new Error(data.error);
+        document.getElementById('matchedCount').textContent = data.matched_count || 0;
+        const top5Container = document.getElementById('top5RiskCases');
+        if (data.top_5_cases && data.top_5_cases.length > 0) {
+            top5Container.innerHTML = data.top_5_cases.map(item => `
+                <div style="background:var(--tool-bg);border-radius:var(--radius-md);padding:1.5rem;margin-bottom:1rem;border-left:4px solid var(--accent-color);">
+                    <div style="display:flex;justify-content:space-between;align-items:start;margin-bottom:0.5rem;">
+                        <strong>案例 ID: ${item.id}</strong>
+                        <span style="background:var(--secondary-color);color:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;font-weight:600;">${item.similarity}%</span>
+                    </div>
+                    <div style="color:var(--text-medium);font-size:0.9rem;margin-bottom:0.5rem;">
+                        原告: ${item.plaintiff} | 被告: ${item.defendant}
+                    </div>
+                    <div>${item.description}</div>
+                    <div style="margin-top:0.5rem;"><strong>涉案产品:</strong> ${item.product_involved || '未知'}</div>
+                </div>
+            `).join('');
+        } else {
+            top5Container.innerHTML = '<p style="color:var(--text-medium);text-align:center;">未匹配到高风险案例</p>';
+        }
+        
+        const classificationDiv = document.getElementById('classificationResult');
+        if (data.classification && data.classification.categories) {
+            classificationDiv.innerHTML = data.classification.categories.map(cat => `
+                <div style="background:var(--tool-bg);border-radius:var(--radius-md);padding:1.5rem;margin-bottom:1rem;">
+                    <h6>${cat.name}（${cat.examples.length}项）</h6>
+                    <p style="color:var(--text-medium);margin-bottom:0.5rem;">${cat.description}</p>
+                    ${cat.examples.map(ex => `
+                        <div style="background:white;padding:0.5rem;margin:0.25rem 0;border-radius:var(--radius-sm);">
+                            <small><strong>ID #${ex.id}</strong>: ${ex.description}</small>
+                        </div>
+                    `).join('')}
+                </div>
+            `).join('');
+        }
+        
+        results.style.display = 'block';
+        
+    } catch (err) {
+        alert('风险扫描失败: ' + err.message);
+    } finally {
+        loading.style.display = 'none';
+    }
+}
+
+    async function analyzeCase() {
+    const caseText = document.getElementById('caseText').value.trim();
+    if (!caseText) {
+        alert('请输入法律案例文本');
+        return;
+    }
+    
+    const loading = document.getElementById('caseLoading');
+    const results = document.getElementById('caseResults');
+    
+    loading.style.display = 'block';
+    results.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/analyze', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({ case_text: caseText })
+        });
+        
+        const data = await response.json();
+        
+        if (!response.ok) throw new Error(data.error || '分析失败');
+        
+        // 调试：查看实际返回的数据结构
+        console.log('API返回数据:', data);
+        
+        const resultsContainer = document.getElementById('similarCasesResults');
+        resultsContainer.innerHTML = ''; // 清空之前的结果
+        
+        if (data.similar_cases && data.similar_cases.length > 0) {
+            // 更新标题显示匹配数量
+            const resultsHeader = document.querySelector('#caseResults h4');
+            if (resultsHeader) {
+                resultsHeader.innerHTML = `匹配结果 <span style="color: var(--secondary-color);">(${data.similar_cases.length}个相似案例)</span>`;
+            }
+            
+            resultsContainer.innerHTML = data.similar_cases.map((result, index) => {
+                // 确保数据字段存在
+                const similarity = result.similarity || 0;
+                const instruction = result.instruction || '未提供指令';
+                const inputData = result.input || {};
+                
+                return `
+                    <div style="background:var(--tool-bg);border-radius:var(--radius-md);padding:1.5rem;margin-bottom:1rem;border-left:4px solid var(--accent-color);">
+                        <div style="display:flex;justify-content:space-between;align-items:center;margin-bottom:1rem;">
+                            <h6 style="margin:0;color:var(--primary-color);">相似案例 ${index + 1}</h6>
+                            <span style="background:var(--secondary-color);color:white;padding:0.3rem 0.8rem;border-radius:20px;font-size:0.9rem;font-weight:600;">
+                                ${similarity}% 相似度
+                            </span>
+                        </div>
+                        
+                        <div style="margin-bottom:0.8rem;">
+                            <strong>分析指令:</strong>
+                            <div style="background:white;padding:0.8rem;border-radius:var(--radius-sm);margin-top:0.3rem;border:1px solid #e0e0e0;">
+                                ${instruction}
+                            </div>
+                        </div>`;
+                
+                // 如果有输入数据，显示关键信息
+                if (Object.keys(inputData).length > 0) {
+                    html += `
+                        <div style="margin-bottom:0.8rem;">
+                            <strong>关键信息:</strong>
+                            <div style="display:grid;grid-template-columns:1fr 1fr;gap:0.5rem;margin-top:0.5rem;">
+                                ${Object.entries(inputData).map(([k, v]) => `
+                                    <div style="background:white;padding:0.6rem;border-radius:var(--radius-sm);border:1px solid #e0e0e0;">
+                                        <small><strong>${k}:</strong> ${v}</small>
+                                    </div>
+                                `).join('')}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                // 如果有描述信息，显示描述
+                if (result.description) {
+                    html += `
+                        <div style="margin-bottom:0.8rem;">
+                            <strong>案例描述:</strong>
+                            <div style="background:white;padding:0.8rem;border-radius:var(--radius-sm);margin-top:0.3rem;border:1px solid #e0e0e0;">
+                                ${result.description}
+                            </div>
+                        </div>
+                    `;
+                }
+                
+                html += `</div>`;
+                return html;
+                
+            }).join('');
+        } else {
+            resultsContainer.innerHTML = `
+                <div style="text-align:center;padding:2rem;color:var(--text-medium);">
+                    <i class="fas fa-search" style="font-size:2rem;margin-bottom:1rem;opacity:0.5;"></i>
+                    <h5>未找到相似案例</h5>
+                    <p>请尝试调整案例描述或使用更具体的关键词</p>
+                </div>
+            `;
+        }
+        
+        // 强制显示结果区域
+        results.style.display = 'block';
+        results.style.visibility = 'visible';
+        results.style.opacity = '1';
+        
+        // 添加滚动动画
+        setTimeout(() => {
+            results.scrollIntoView({ behavior: 'smooth', block: 'start' });
+        }, 300);
+        
+    } catch (error) {
+        console.error('分析失败:', error);
+        
+        // 显示错误信息
+        const resultsContainer = document.getElementById('similarCasesResults');
+        resultsContainer.innerHTML = `
+            <div style="text-align:center;padding:2rem;color:#dc3545;">
+                <i class="fas fa-exclamation-triangle" style="font-size:2rem;margin-bottom:1rem;"></i>
+                <h5>分析失败</h5>
+                <p>${error.message || '请检查网络连接后重试'}</p>
+            </div>
+        `;
+        results.style.display = 'block';
+        
+    } finally {
+        loading.style.display = 'none';
+    }
+}
+async function calculateTax() {
+    const revenueRange = document.getElementById('revenueChoice').value;
+    const taxpayerType = document.getElementById('taxpayerType').value;
+    const domesticRevenue = document.getElementById('domesticRevenueChoice').value;
+    const salaryRange = document.getElementById('salaryChoice').value;
+    
+    // ✅ 添加表单验证
+    if (!revenueRange || !taxpayerType || !domesticRevenue || !salaryRange) {
+        alert('请填写所有税务计算选项');
+        return;
+    }
+    
+    const loading = document.getElementById('taxLoading');
+    const results = document.getElementById('taxResults');
+    
+    loading.style.display = 'block';
+    results.style.display = 'none';
+    
+    try {
+        const response = await fetch('/api/calculate_tax', {
+            method: 'POST',
+            headers: { 'Content-Type': 'application/json' },
+            body: JSON.stringify({
+                revenue_range: parseInt(revenueRange),
+                taxpayer_type: parseInt(taxpayerType),
+                domestic_revenue: parseInt(domesticRevenue),
+                salary_range: parseInt(salaryRange)
+            })
+        });
+        
+        // ✅ 检查HTTP响应状态
+        if (!response.ok) {
+            const errorText = await response.text();
+            throw new Error(`服务器错误 (${response.status}): ${errorText || '未知错误'}`);
+        }
+        
+        const data = await response.json();
+        
+        // ✅ 检查API返回的错误信息
+        if (data.error) {
+            throw new Error(data.error);
+        }
+        
+        // ✅ 安全地使用API返回数据，添加默认值
+        const corporateTax = data.corporate_tax || 0;
+        const vatAmount = data.vat_amount || 0;
+        const withholdingTax = data.withholding_tax || 0;
+        const totalTax = data.total_tax || 0;
+        const domesticRevenueValue = data.domestic_revenue || 0;
+        
+        // ✅ 安全地更新UI - 检查元素是否存在
+        const corporateTaxEl = document.getElementById('corporateTax');
+        const vatAmountEl = document.getElementById('vatAmount');
+        const withholdingTaxEl = document.getElementById('withholdingTax');
+        const totalTaxEl = document.getElementById('totalTax');
+        const vatExplanationEl = document.getElementById('vatExplanation');
+        
+        if (corporateTaxEl) corporateTaxEl.textContent = corporateTax.toFixed(2) + ' 元';
+        if (vatAmountEl) vatAmountEl.textContent = vatAmount.toFixed(2) + ' 元';
+        if (withholdingTaxEl) withholdingTaxEl.textContent = withholdingTax.toFixed(2) + ' 元';
+        if (totalTaxEl) totalTaxEl.textContent = totalTax.toFixed(2) + ' 元';
+        
+        // ✅ 更新计算说明
+        if (vatExplanationEl) {
+            if (parseInt(taxpayerType) === 1) {
+                vatExplanationEl.textContent = 
+                    `境内营收${domesticRevenueValue.toLocaleString()}元 × 3%税率`;
+            } else {
+                vatExplanationEl.textContent = 
+                    `境内营收${domesticRevenueValue.toLocaleString()}元 × 13% × 40%简化计算`;
+            }
+        }
+        
+        results.style.display = 'block';
+        
+    } catch (err) {
+        console.error('税务计算失败:', err);
+        
+        // ✅ 更友好的错误提示
+        let errorMessage = '税务计算失败: ';
+        
+        if (err.message.includes('500')) {
+            errorMessage += '服务器内部错误，请稍后重试';
+        } else if (err.message.includes('404')) {
+            errorMessage += '税务计算服务暂时不可用';
+        } else if (err.message.includes('网络错误') || err.message.includes('Failed to fetch')) {
+            errorMessage += '网络连接失败，请检查网络连接';
+        } else {
+            errorMessage += err.message;
+        }
+        
+        alert(errorMessage);
+        
+        // ✅ 即使出错也显示结果区域，但显示错误信息
+        if (results) {
+            results.style.display = 'block';
+            results.innerHTML = `
+                <div class="alert alert-danger">
+                    <h5><i class="fas fa-exclamation-triangle"></i> 计算失败</h5>
+                    <p class="mb-0">${errorMessage}</p>
+                </div>
+            `;
+        }
+    } finally {
+        const loading = document.getElementById('taxLoading');
+        if (loading) loading.style.display = 'none';
+    }
+}
+    </script>
+</body>
+</html>
